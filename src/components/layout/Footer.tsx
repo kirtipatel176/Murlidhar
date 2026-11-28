@@ -169,6 +169,13 @@ export function Footer() {
             >
               Contact
             </Link>
+            <Link
+              href="/sitemap"
+              onClick={() => handleSameRouteClick("/sitemap")}
+              className="hover:text-[#121317] transition-colors"
+            >
+              Sitemap
+            </Link>
             <span>&copy; {new Date().getFullYear()} Kapadvanj</span>
           </div>
 

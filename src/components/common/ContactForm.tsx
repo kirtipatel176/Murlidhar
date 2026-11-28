@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -18,6 +19,59 @@ function sanitizeText(value: string): string {
     .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function checkEnquiryRateLimit():
+  | { allowed: true; cooldownSeconds: number }
+  | { allowed: false; waitSeconds?: number; message: string } {
+  const now = Date.now();
+  let recentTimestamps: number[] = [];
+  try {
+    const raw = sessionStorage.getItem(RATE_LIMIT_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        recentTimestamps = parsed.filter(
+          (ts): ts is number =>
+            typeof ts === "number" && now - ts < RATE_LIMIT_WINDOW_MS
+        );
+      }
+    }
+  } catch {
+    recentTimestamps = [];
+  }
+
+  const lastSubmission = recentTimestamps[recentTimestamps.length - 1];
+  if (lastSubmission && now - lastSubmission < COOLDOWN_MS) {
+    const waitSec = Math.ceil((COOLDOWN_MS - (now - lastSubmission)) / 1000);
+    return {
+      allowed: false,
+      waitSeconds: waitSec,
+      message: `Please wait ${waitSec} seconds before sending another enquiry.`,
+    };
+  }
+
+  if (recentTimestamps.length >= MAX_SUBMISSIONS_PER_WINDOW) {
+    return {
+      allowed: false,
+      message:
+        "You have reached the maximum of 3 enquiries in 5 minutes. Please call +91 94299 59415 directly or try again shortly.",
+    };
+  }
+
+  try {
+    sessionStorage.setItem(
+      RATE_LIMIT_STORAGE_KEY,
+      JSON.stringify([...recentTimestamps, now])
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+
+  return {
+    allowed: true,
+    cooldownSeconds: Math.ceil(COOLDOWN_MS / 1000),
+  };
 }
 
 const contactSchema = z.object({
@@ -80,37 +134,12 @@ export function ContactForm() {
       return;
     }
 
-    const now = Date.now();
-    let recentTimestamps: number[] = [];
-    try {
-      const raw = sessionStorage.getItem(RATE_LIMIT_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          recentTimestamps = parsed.filter(
-            (ts): ts is number =>
-              typeof ts === "number" && now - ts < RATE_LIMIT_WINDOW_MS
-          );
-        }
+    const rateCheck = checkEnquiryRateLimit();
+    if (!rateCheck.allowed) {
+      if (rateCheck.waitSeconds) {
+        setCooldownSeconds(rateCheck.waitSeconds);
       }
-    } catch {
-      recentTimestamps = [];
-    }
-
-    const lastSubmission = recentTimestamps[recentTimestamps.length - 1];
-    if (lastSubmission && now - lastSubmission < COOLDOWN_MS) {
-      const waitSec = Math.ceil((COOLDOWN_MS - (now - lastSubmission)) / 1000);
-      setCooldownSeconds(waitSec);
-      setRateLimitMessage(
-        `Please wait ${waitSec} seconds before sending another enquiry.`
-      );
-      return;
-    }
-
-    if (recentTimestamps.length >= MAX_SUBMISSIONS_PER_WINDOW) {
-      setRateLimitMessage(
-        "You have reached the maximum of 3 enquiries in 5 minutes. Please call +91 94299 59415 directly or try again shortly."
-      );
+      setRateLimitMessage(rateCheck.message);
       return;
     }
 
@@ -119,16 +148,7 @@ export function ContactForm() {
     const cleanInterest = sanitizeText(data.productInterest);
     const cleanMessage = sanitizeText(data.message);
 
-    try {
-      sessionStorage.setItem(
-        RATE_LIMIT_STORAGE_KEY,
-        JSON.stringify([...recentTimestamps, now])
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
-
-    setCooldownSeconds(Math.ceil(COOLDOWN_MS / 1000));
+    setCooldownSeconds(rateCheck.cooldownSeconds);
 
     const formattedMessage = [
       `Hello Murlidhar Ply & Hardware,`,

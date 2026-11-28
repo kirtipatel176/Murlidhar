@@ -15,6 +15,7 @@ export default function Sitemap(): MetadataRoute.Sitemap {
     { path: "/guides", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/about", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/sitemap", priority: 0.5, changeFrequency: "monthly" as const },
   ].map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified: now,
