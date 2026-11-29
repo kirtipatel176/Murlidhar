@@ -113,7 +113,7 @@ export default function ContactPage() {
             <div className="bg-[#f7f7f7] border border-[#e5e7eb] rounded-lg overflow-hidden aspect-[4/3]">
               <iframe
                 title="Murlidhar Ply & Hardware Location Map"
-                src="https://maps.google.com/maps?q=23GJ%2B4MP,%20Gayatri%20Society,%20Kapadvanj,%20Gujarat%20387620&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src={BUSINESS_INFO.mapsEmbedUrl}
                 className="w-full h-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

@@ -9,6 +9,7 @@ const ContentSecurityPolicy = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   `connect-src 'self' https://wa.me https://api.whatsapp.com${isDev ? " ws: wss:" : ""}`,
+  "frame-src 'self' https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self' https://wa.me https://api.whatsapp.com",

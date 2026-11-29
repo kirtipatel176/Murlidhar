@@ -6,8 +6,9 @@ export const BUSINESS_INFO = {
   phoneDisplay: "+91 94299 59415",
   phoneHref: "tel:+919429959415",
   whatsappNumber: "919429959415",
-  mapsQueryUrl:
-    "https://www.google.com/maps/search/?api=1&query=23GJ%2B4MP%2C+Gayatri+Society%2C+Kapadvanj%2C+Gujarat+387620",
+  mapsQueryUrl: "https://maps.app.goo.gl/NNe1rh1PtV9L8SKC9",
+  mapsEmbedUrl:
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s23.0253414,73.0816991!6i17",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

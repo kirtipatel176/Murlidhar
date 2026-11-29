@@ -35,6 +35,11 @@ export function buildLocalBusinessJsonLd() {
       "@type": "City",
       name: `${area}, Gujarat`,
     })),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 23.0253414,
+      longitude: 73.0816991,
+    },
     hasMap: SEO_BUSINESS.mapsQueryUrl,
     contactPoint: {
       "@type": "ContactPoint",
