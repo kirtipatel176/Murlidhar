@@ -38,9 +38,13 @@ export const metadata: Metadata = {
     template: "%s | Murlidhar Ply & Hardware",
   },
   icons: {
-    icon: "/images/murlidhar-icon.jpg",
-    shortcut: "/images/murlidhar-icon.jpg",
-    apple: "/images/murlidhar-icon.jpg",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.jpg",
   },
   description:
     "Looking for plywood, laminates and hardware in Kapadvanj? Explore Murlidhar Ply & Hardware for product information and enquiries. Call or WhatsApp us today.",
