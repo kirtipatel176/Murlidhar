@@ -1,6 +1,12 @@
 import { BUSINESS_INFO } from "@/lib/whatsapp";
 
-export const SITE_URL = "https://murlidharplyhardware.in";
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://murlidharplyandhardware.vercel.app");
+
+export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
 export const SERVICE_AREAS = [
   "Kapadvanj",
