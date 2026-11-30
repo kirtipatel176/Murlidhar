@@ -5,6 +5,8 @@ import { ArrowRight, BookOpen, MessageCircle } from "lucide-react";
 import { GUIDE_ARTICLES } from "@/data/articles";
 import { createPageMetadata } from "@/lib/metadata";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildCollectionPageJsonLd } from "@/lib/structured-data";
 import { buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
 export const metadata = createPageMetadata({
@@ -23,6 +25,13 @@ export const metadata = createPageMetadata({
 export default function GuidesPage() {
   return (
     <div className="pt-20 pb-16 sm:pt-24 lg:pt-32 lg:pb-24 bg-[#ffffff]">
+      <JsonLd
+        data={buildCollectionPageJsonLd(
+          "Plywood, Laminates & Hardware Selection Guides",
+          "Practical material selection guides for homeowners, carpenters, and contractors in Kapadvanj covering plywood grades, laminates, HDHMR, hinges, and furniture care.",
+          "/guides"
+        )}
+      />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 space-y-12">
         <Breadcrumbs
           items={[

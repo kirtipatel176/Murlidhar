@@ -14,9 +14,9 @@ import { KEYWORD_GROUPS } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Home",
   absoluteTitle:
-    "Murlidhar Ply & Hardware | Plywood & Hardware Shop in Kapadvanj",
+    "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
   description:
-    "Looking for plywood, laminates and hardware in Kapadvanj? Explore Murlidhar Ply & Hardware for product information and enquiries. Call or WhatsApp us today.",
+    "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
   path: "/",
   keywords: [
     ...KEYWORD_GROUPS.primaryLocal,

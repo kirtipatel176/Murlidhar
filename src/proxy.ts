@@ -45,6 +45,21 @@ function pruneExpiredEntries(now: number) {
 }
 
 export function proxy(request: NextRequest) {
+  const rawHost =
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    "";
+  const hostname = rawHost.split(",")[0]?.trim().split(":")[0]?.toLowerCase();
+
+  // Enforce single canonical domain (apex -> https://www.murlidharplyhardware.in) preserving path & query
+  if (hostname === "murlidharplyhardware.in") {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.protocol = "https:";
+    redirectUrl.host = "www.murlidharplyhardware.in";
+    redirectUrl.port = "";
+    return NextResponse.redirect(redirectUrl, 308);
+  }
+
   const pathname = request.nextUrl.pathname.toLowerCase();
 
   // Block common automated vulnerability scanner probes

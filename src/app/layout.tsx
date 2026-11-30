@@ -34,7 +34,8 @@ const orbitron = Orbitron({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Murlidhar Ply & Hardware | Plywood & Hardware Shop in Kapadvanj",
+    default:
+      "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
     template: "%s | Murlidhar Ply & Hardware",
   },
   icons: {
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.jpg",
   },
   description:
-    "Looking for plywood, laminates and hardware in Kapadvanj? Explore Murlidhar Ply & Hardware for product information and enquiries. Call or WhatsApp us today.",
+    "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
   keywords: [
     ...KEYWORD_GROUPS.primaryLocal,
     ...KEYWORD_GROUPS.product.slice(0, 6),
@@ -57,9 +58,10 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "Murlidhar Ply & Hardware | Plywood & Hardware Shop in Kapadvanj",
+    title:
+      "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
     description:
-      "Looking for plywood, laminates and hardware in Kapadvanj? Explore Murlidhar Ply & Hardware for product information and enquiries. Call or WhatsApp us today.",
+      "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
     url: SITE_URL,
     type: "website",
     locale: "en_IN",
@@ -75,9 +77,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Murlidhar Ply & Hardware | Plywood & Hardware Shop in Kapadvanj",
+    title:
+      "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
     description:
-      "Looking for plywood, laminates and hardware in Kapadvanj? Explore Murlidhar Ply & Hardware for product information and enquiries. Call or WhatsApp us today.",
+      "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

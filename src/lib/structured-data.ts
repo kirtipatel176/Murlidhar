@@ -11,7 +11,7 @@ import {
 export function buildLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "HardwareStore",
+    "@type": ["HardwareStore", "HomeAndConstructionBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: SEO_BUSINESS.name,
     url: SITE_URL,
@@ -34,6 +34,7 @@ export function buildLocalBusinessJsonLd() {
     areaServed: SERVICE_AREAS.map((area) => ({
       "@type": "City",
       name: `${area}, Gujarat`,
+      ...(area === "Kapadvanj" ? { alternateName: "Kapadwanj" } : {}),
     })),
     geo: {
       "@type": "GeoCoordinates",
@@ -65,18 +66,24 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
 }
 
 export function buildProductJsonLd(product: Product) {
+  const productUrl = getCanonicalUrl(`/products/${product.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    sku: product.id,
     name: product.name,
     description: product.description,
     image: product.gallery.map((img) => getAbsoluteAssetUrl(img)),
     category: product.categoryLabel,
-    url: getCanonicalUrl(`/products/${product.slug}`),
-    seller: {
-      "@type": "HardwareStore",
-      "@id": `${SITE_URL}/#organization`,
-      name: SEO_BUSINESS.name,
+    url: productUrl,
+    additionalProperty: product.specifications.map((spec) => ({
+      "@type": "PropertyValue",
+      name: spec.label,
+      value: spec.value,
+    })),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": productUrl,
     },
   };
 }

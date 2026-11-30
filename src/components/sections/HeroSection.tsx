@@ -234,6 +234,7 @@ export function HeroSection() {
                   alt="Architectural plywood sheets, wood grains, and laminated panels at Murlidhar Ply & Hardware"
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="100vw"
                   className="object-cover"
                 />

@@ -29,6 +29,7 @@ export function createPageMetadata({
       ...KEYWORD_GROUPS.primaryLocal.slice(0, 3),
       SEO_BUSINESS.name,
       "Kapadvanj",
+      "Kapadwanj",
       "Gujarat",
     ])
   );

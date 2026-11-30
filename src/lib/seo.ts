@@ -1,10 +1,7 @@
 import { BUSINESS_INFO } from "@/lib/whatsapp";
 
-const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://murlidharplyandhardware.vercel.app");
+const CANONICAL_SITE_URL = "https://www.murlidharplyhardware.in";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_SITE_URL;
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
@@ -55,6 +52,9 @@ export const KEYWORD_GROUPS = {
     "Plywood ni dukan Kapadvanj",
     "Kapadvanj ma laminate",
     "Furniture hardware Kapadvanj",
+    "Plywood shop in Kapadwanj",
+    "Hardware shop in Kapadwanj",
+    "Murlidhar Ply & Hardware Kapadwanj",
   ],
 } as const;
 

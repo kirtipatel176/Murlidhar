@@ -41,7 +41,7 @@ const HOME_FAQS: HomeFaqItem[] = [
     question:
       "Which areas around Kapadvanj do you serve?",
     answer:
-      "Our showroom is located at Gayatri Society, Kapadvanj, and we serve customers and project sites across Kapadvanj, Kathlal, Mahudha, Thasra, Nadiad, Dakor, and nearby areas in Kheda district.",
+      "Our showroom is located at Gayatri Society, Kapadvanj (also spelled Kapadwanj), and we serve customers and project sites across Kapadvanj, Kathlal, Mahudha, Thasra, Nadiad, Dakor, and nearby areas in Kheda district.",
   },
   {
     question:

@@ -273,7 +273,7 @@ export const CATEGORY_SEO_DATA: Record<
   adhesives: {
     slug: "adhesives",
     name: "Adhesives",
-    metaTitle: "Wood Adhesives & Laminate Glues in Kapadvanj | Murlidhar",
+    metaTitle: "Wood Adhesives & Laminate Glues in Kapadvanj",
     metaDescription:
       "Buy waterproof wood adhesives, synthetic resin glues, contact cements, and edge sealants in Kapadvanj at Murlidhar Ply & Hardware.",
     h1: "Wood Adhesives & Bonding Solutions in Kapadvanj",
@@ -330,7 +330,7 @@ export const CATEGORY_SEO_DATA: Record<
   tools: {
     slug: "tools",
     name: "Tools",
-    metaTitle: "Carpentry & Hardware Tools Shop in Kapadvanj | Murlidhar",
+    metaTitle: "Carpentry & Hardware Tools Shop in Kapadvanj",
     metaDescription:
       "Find carpentry hand tools, measuring tapes, wood chisels, clamps, saw blades, and site essentials in Kapadvanj at Murlidhar Ply & Hardware.",
     h1: "Carpentry Tools & Workshop Essentials in Kapadvanj",

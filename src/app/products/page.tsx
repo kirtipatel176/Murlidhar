@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ProductsCatalogueClient } from "@/components/products/ProductsCatalogueClient";
 import { RevealText } from "@/components/animations/RevealText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { createPageMetadata } from "@/lib/metadata";
+import { buildCollectionPageJsonLd } from "@/lib/structured-data";
 import { CATEGORY_SEO_LIST } from "@/data/category-seo";
 
 export const metadata = createPageMetadata({
@@ -22,6 +24,13 @@ export const metadata = createPageMetadata({
 export default function ProductsPage() {
   return (
     <div className="pt-20 pb-16 sm:pt-24 lg:pt-28 lg:pb-24 bg-[#ffffff]">
+      <JsonLd
+        data={buildCollectionPageJsonLd(
+          "Plywood, Laminates & Architectural Hardware",
+          "Browse plywood, laminates, MDF, HDHMR, hinges, handles, screws, fasteners, adhesives, tools, and plumbing supplies at Murlidhar Ply & Hardware, Kapadvanj.",
+          "/products"
+        )}
+      />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Breadcrumbs
           items={[
