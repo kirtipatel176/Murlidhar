@@ -58,23 +58,6 @@ export function HeroSection() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (!mediaWrapperRef.current || !mediaImageRef.current) return;
 
-      gsap.fromTo(
-        mediaWrapperRef.current,
-        {
-          scale: 0.92,
-          y: 20,
-          clipPath: "inset(8% 4% 8% 4% round 20px)",
-        },
-        {
-          scale: 1,
-          y: 0,
-          clipPath: "inset(0% 0% 0% 0% round 20px)",
-          duration: 0.95,
-          delay: 0.3,
-          ease: "power3.out",
-        }
-      );
-
       gsap.to(mediaImageRef.current, {
         yPercent: 8,
         ease: "none",
@@ -100,7 +83,7 @@ export function HeroSection() {
       >
         {/* Slim Clickable Announcement Bar */}
         <motion.div
-          initial={{ y: -12, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="bg-[#f5f5f7] border-b border-[#e5e7eb]/70"
@@ -123,9 +106,9 @@ export function HeroSection() {
           <div className="text-center flex flex-col items-center">
             {/* Small Category Label */}
             <motion.p
-              initial={{ opacity: 0, y: 8 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#121317]/55 mb-2.5"
             >
               PLYWOOD &bull; LAMINATES &bull; HARDWARE
@@ -134,44 +117,22 @@ export function HeroSection() {
             {/* Centered Bold Product-Launch Headline */}
             <h1 className="text-[2.35rem] leading-[1.06] font-[600] tracking-[-0.03em] text-[#121317]">
               <span className="block">
-                {LINE_ONE.map((word, index) => (
+                {LINE_ONE.map((word) => (
                   <span
                     key={word}
-                    className="inline-block overflow-hidden mx-[0.1em] align-bottom"
+                    className="inline-block mx-[0.1em] align-bottom"
                   >
-                    <motion.span
-                      className="inline-block"
-                      initial={{ y: "105%", opacity: 0 }}
-                      animate={{ y: "0%", opacity: 1 }}
-                      transition={{
-                        duration: 0.6,
-                        delay: 0.12 + index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {word}
-                    </motion.span>
+                    {word}
                   </span>
                 ))}
               </span>
               <span className="block mt-0.5">
-                {LINE_TWO.map((word, index) => (
+                {LINE_TWO.map((word) => (
                   <span
                     key={word}
-                    className="inline-block overflow-hidden mx-[0.1em] align-bottom"
+                    className="inline-block mx-[0.1em] align-bottom"
                   >
-                    <motion.span
-                      className="inline-block"
-                      initial={{ y: "105%", opacity: 0 }}
-                      animate={{ y: "0%", opacity: 1 }}
-                      transition={{
-                        duration: 0.6,
-                        delay: 0.26 + index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {word}
-                    </motion.span>
+                    {word}
                   </span>
                 ))}
               </span>
@@ -179,9 +140,8 @@ export function HeroSection() {
 
             {/* Supporting Description */}
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="mt-3.5 text-[15px] leading-[22px] text-[#121317]/65 max-w-[340px]"
             >
               Your destination for plywood, laminates and quality hardware
@@ -190,9 +150,8 @@ export function HeroSection() {
 
             {/* Prominent Touch-Friendly CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 w-full flex flex-col gap-2.5"
             >
               <motion.div whileTap={{ scale: 0.98 }}>
@@ -286,9 +245,8 @@ export function HeroSection() {
 
         <div className="relative z-10 max-w-4xl w-full mx-auto text-center flex flex-col items-center">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
             className="mb-8"
           >
             <MurlidharLogo />
@@ -296,53 +254,30 @@ export function HeroSection() {
 
           <h1 className="text-6xl lg:text-[74px] lg:leading-[82px] font-[450] tracking-[-0.02em] text-[#121317]">
             <span className="block">
-              {LINE_ONE.map((word, index) => (
+              {LINE_ONE.map((word) => (
                 <span
                   key={word}
-                  className="inline-block overflow-hidden mx-[0.14em] align-bottom"
+                  className="inline-block mx-[0.14em] align-bottom"
                 >
-                  <motion.span
-                    className="inline-block"
-                    initial={{ y: "108%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    transition={{
-                      duration: 0.7,
-                      delay: 0.14 + index * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {word}
-                  </motion.span>
+                  {word}
                 </span>
               ))}
             </span>
             <span className="block mt-1">
-              {LINE_TWO.map((word, index) => (
+              {LINE_TWO.map((word) => (
                 <span
                   key={word}
-                  className="inline-block overflow-hidden mx-[0.14em] align-bottom"
+                  className="inline-block mx-[0.14em] align-bottom"
                 >
-                  <motion.span
-                    className="inline-block"
-                    initial={{ y: "108%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    transition={{
-                      duration: 0.7,
-                      delay: 0.3 + index * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {word}
-                  </motion.span>
+                  {word}
                 </span>
               ))}
             </span>
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-[17.5px] leading-[25.38px] text-[#121317]/70 max-w-xl"
           >
             Your destination for plywood, laminates and quality hardware products
@@ -350,9 +285,8 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
             className="mt-9 flex flex-wrap items-center justify-center gap-3"
           >
             <MagneticButton>
