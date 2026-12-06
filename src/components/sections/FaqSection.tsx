@@ -6,6 +6,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { RevealText } from "@/components/animations/RevealText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFaqJsonLd } from "@/lib/structured-data";
+import { BUSINESS_INFO } from "@/lib/whatsapp";
 
 export interface HomeFaqItem {
   question: string;
@@ -29,13 +30,28 @@ const HOME_FAQS: HomeFaqItem[] = [
     question:
       "How do I check current prices or stock availability?",
     answer:
-      "Send your carpenter's sheet list, thickness requirements, or hardware schedule directly on WhatsApp (+91 94299 59415) or through our Contact page. We respond with current availability, brand options, and guidance.",
+      `Send your carpenter's sheet list, thickness requirements, or hardware schedule directly on WhatsApp (${BUSINESS_INFO.phoneDisplay}) or through our Contact page. We respond with current availability, brand options, and guidance.`,
   },
   {
     question:
       "Do you support bulk orders for contractors and interior projects?",
     answer:
       "Yes. We regularly supply homeowners, local carpenters, architects, and turnkey contractors with consistent batch stock, matching laminate sheets, and complete hardware sets for residential and commercial sites.",
+  },
+  {
+    question: "Where can I buy plywood and furniture hardware in Kapadvanj?",
+    answer:
+      `Murlidhar Ply & Hardware is a showroom at 23GJ+4MP, Gayatri Society, Kapadvanj (Kapadwanj), Gujarat 387620, where homeowners, carpenters, and contractors can explore plywood, decorative laminates, HDHMR, furniture fittings, adhesives, and carpentry tools. Contact ${BUSINESS_INFO.phoneDisplay} to confirm product availability and pricing.`,
+  },
+  {
+    question: "What is the best material for kitchen cabinets in India?",
+    answer:
+      "For Indian kitchens exposed to moisture, steam, and spills, BWP (IS 710) marine-grade plywood is widely used for sink and lower base carcasses, while HDHMR or BWR plywood works well for shutters and upper units—finished with 1mm high-pressure decorative laminates (HPL) and soft-close hydraulic hinges.",
+  },
+  {
+    question: "Is veneer suitable for kitchen cabinets in India?",
+    answer:
+      "Natural wood veneer can look rich on dry display or dining-side cabinets when sealed with PU polish, but for heavy everyday Indian cooking near steam, heat, and oil splashes, 1mm decorative laminates or moisture-resistant HDHMR shutters are generally easier to clean and maintain.",
   },
   {
     question:

@@ -29,7 +29,8 @@ export default function GuidesPage() {
         data={buildCollectionPageJsonLd(
           "Plywood, Laminates & Hardware Selection Guides",
           "Practical material selection guides for homeowners, carpenters, and contractors in Kapadvanj covering plywood grades, laminates, HDHMR, hinges, and furniture care.",
-          "/guides"
+          "/guides",
+          GUIDE_ARTICLES.map((a) => ({ name: a.title, path: `/guides/${a.slug}` }))
         )}
       />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 space-y-12">

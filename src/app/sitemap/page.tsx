@@ -66,6 +66,16 @@ const PRIMARY_PAGES = [
     href: "/contact",
     description: "Showroom address, phone, WhatsApp, and enquiry form.",
   },
+  {
+    title: "Privacy Policy",
+    href: "/privacy-policy",
+    description: "How enquiry details and website analytics are handled.",
+  },
+  {
+    title: "Terms & Conditions",
+    href: "/terms",
+    description: "Informational catalogue terms and stock confirmation.",
+  },
 ];
 
 export default function SitemapPage() {

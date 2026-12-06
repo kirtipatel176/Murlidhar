@@ -1,7 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
+import { GUIDE_ARTICLES } from "@/data/articles";
 import { ProductDetailClient } from "@/components/products/ProductDetailClient";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -59,6 +62,15 @@ export default async function ProductDetailPage({
     )
     .slice(0, 3);
 
+  const relatedGuides = GUIDE_ARTICLES.filter(
+    (g) =>
+      g.relatedCategoryHref.includes(product.category) ||
+      g.title.toLowerCase().includes(product.categoryLabel.toLowerCase())
+  ).slice(0, 3);
+
+  const displayGuides =
+    relatedGuides.length > 0 ? relatedGuides : GUIDE_ARTICLES.slice(0, 3);
+
   return (
     <div className="pt-20 pb-16 sm:pt-24 lg:pt-32 lg:pb-24 bg-[#ffffff]">
       <JsonLd data={buildProductJsonLd(product)} />
@@ -88,6 +100,45 @@ export default async function ProductDetailPage({
             </div>
           </section>
         )}
+
+        <section className="mt-16 pt-12 border-t border-[#e5e7eb]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-block bg-[#f7f7f7] rounded-full px-3 py-1 text-xs font-medium text-[#121317] mb-2">
+                Helpful Resources
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-[450] tracking-[-0.5px] text-[#121317]">
+                Related Material Buying Guides
+              </h2>
+            </div>
+            <Link
+              href="/guides"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#121317] hover:opacity-70 transition-opacity"
+            >
+              <span>All buying guides</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {displayGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] hover:border-[#b7bfd9] p-5 space-y-2 transition-colors"
+              >
+                <span className="text-xs font-mono text-[#121317]/55">
+                  {guide.category} · {guide.readingTime}
+                </span>
+                <h3 className="text-base font-[500] text-[#121317] leading-snug">
+                  {guide.title}
+                </h3>
+                <p className="text-xs text-[#121317]/65 line-clamp-2">
+                  {guide.excerpt}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

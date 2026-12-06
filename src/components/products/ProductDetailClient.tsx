@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Check, MessageCircle, Phone } from "lucide-react";
 import { Product } from "@/types";
 import { BUSINESS_INFO, buildProductEnquiryUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 import { cn } from "@/lib/utils";
 
@@ -142,6 +143,12 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 href={buildProductEnquiryUrl(product.name)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("product_enquiry", {
+                    category: product.categoryLabel,
+                    product_slug: product.slug,
+                  })
+                }
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#121317] text-[#ffffff] hover:bg-[#121317]/90 rounded-full px-6 h-[48px] sm:h-[47px] text-[15px] sm:text-[16px] font-[450] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -151,6 +158,12 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
             <a
               href={BUSINESS_INFO.phoneHref}
+              onClick={() =>
+                trackEvent("phone_click", {
+                  source: "product_detail",
+                  product_slug: product.slug,
+                })
+              }
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#e5e7eb] bg-[#ffffff] hover:bg-[#f7f7f7] text-[#121317] rounded-full px-6 h-[48px] sm:h-[47px] text-[15px] sm:text-[16px] font-[450] transition-colors"
             >
               <Phone className="w-4 h-4" />

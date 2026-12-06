@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { createPageMetadata } from "@/lib/metadata";
 import { buildCollectionPageJsonLd } from "@/lib/structured-data";
 import { CATEGORY_SEO_LIST } from "@/data/category-seo";
+import { PRODUCTS } from "@/data/products";
 
 export const metadata = createPageMetadata({
   title: "Plywood, Laminates & Hardware Products in Kapadvanj",
@@ -28,7 +29,8 @@ export default function ProductsPage() {
         data={buildCollectionPageJsonLd(
           "Plywood, Laminates & Architectural Hardware",
           "Browse plywood, laminates, MDF, HDHMR, hinges, handles, screws, fasteners, adhesives, tools, and plumbing supplies at Murlidhar Ply & Hardware, Kapadvanj.",
-          "/products"
+          "/products",
+          PRODUCTS.map((p) => ({ name: p.name, path: `/products/${p.slug}` }))
         )}
       />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

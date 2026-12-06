@@ -14,6 +14,12 @@ export function buildLocalBusinessJsonLd() {
     "@type": ["HardwareStore", "HomeAndConstructionBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: SEO_BUSINESS.name,
+    alternateName: [
+      "Murlidhar Hardware",
+      "Murlidhar Plywood",
+      "Murlidhar Ply and Hardware",
+      "Murlidhar Laminates",
+    ],
     url: SITE_URL,
     logo: getAbsoluteAssetUrl(SEO_BUSINESS.logoPath),
     image: [
@@ -91,18 +97,69 @@ export function buildProductJsonLd(product: Product) {
 export function buildCollectionPageJsonLd(
   name: string,
   description: string,
-  path: string
+  path: string,
+  items?: { name: string; path: string }[]
 ) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": getCanonicalUrl(path),
     name,
     description,
     url: getCanonicalUrl(path),
     isPartOf: {
-      "@type": "WebSite",
-      name: SEO_BUSINESS.name,
-      url: SITE_URL,
+      "@id": `${SITE_URL}/#website`,
+    },
+    ...(items && items.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: items.map((item, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: item.name,
+              url: getCanonicalUrl(item.path),
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildAboutPageJsonLd() {
+  const url = getCanonicalUrl("/about");
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": url,
+    url,
+    name: `About ${SEO_BUSINESS.name}`,
+    description:
+      "Learn about Murlidhar Ply & Hardware in Gayatri Society, Kapadvanj, Gujarat — supplying plywood, decorative laminates, engineered boards, and architectural hardware.",
+    about: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+  };
+}
+
+export function buildContactPageJsonLd() {
+  const url = getCanonicalUrl("/contact");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": url,
+    url,
+    name: `Contact ${SEO_BUSINESS.name}`,
+    description:
+      `Visit Murlidhar Ply & Hardware at 23GJ+4MP, Gayatri Society, Kapadvanj, Gujarat 387620 or call ${SEO_BUSINESS.phoneDisplay}.`,
+    mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
     },
   };
 }

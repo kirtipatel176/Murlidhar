@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS_INFO, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 
 const MATERIAL_LINKS = [
   { label: "All Products", href: "/products" },
@@ -176,6 +177,20 @@ export function Footer() {
             >
               Sitemap
             </Link>
+            <Link
+              href="/privacy-policy"
+              onClick={() => handleSameRouteClick("/privacy-policy")}
+              className="hover:text-[#121317] transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              onClick={() => handleSameRouteClick("/terms")}
+              className="hover:text-[#121317] transition-colors"
+            >
+              Terms
+            </Link>
             <span>&copy; {new Date().getFullYear()} Kapadvanj</span>
           </div>
 
@@ -185,6 +200,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp Enquiry"
+              onClick={() => trackEvent("whatsapp_click", { source: "footer" })}
               className="hover:text-[#121317] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
@@ -192,6 +208,7 @@ export function Footer() {
             <a
               href={BUSINESS_INFO.phoneHref}
               aria-label={`Call ${BUSINESS_INFO.phoneDisplay}`}
+              onClick={() => trackEvent("phone_click", { source: "footer" })}
               className="hover:text-[#121317] transition-colors"
             >
               <Phone className="w-4 h-4" />
@@ -201,6 +218,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open Google Maps"
+              onClick={() => trackEvent("directions_click", { source: "footer" })}
               className="hover:text-[#121317] transition-colors"
             >
               <MapPin className="w-4 h-4" />

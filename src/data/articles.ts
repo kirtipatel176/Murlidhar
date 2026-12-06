@@ -95,7 +95,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     localTip:
-      "Not sure how many waterproof vs commercial sheets your carpenter needs? Share your layout or sheet list with us on WhatsApp (+91 94299 59415) for a clear breakdown.",
+      "Not sure how many waterproof vs commercial sheets your carpenter needs? Share your layout or sheet list with us on WhatsApp (+91 6352 024 517) for a clear breakdown.",
     relatedCategoryHref: "/products/plywood",
     relatedCategoryLabel: "View Plywood Grades",
   },
@@ -423,5 +423,195 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "Need replacement soft-close hinges, channels, or adhesives for furniture repair in Kapadvanj? Visit or WhatsApp Murlidhar Ply & Hardware.",
     relatedCategoryHref: "/products/hardware",
     relatedCategoryLabel: "Shop Replacement Hardware",
+  },
+  {
+    slug: "is-veneer-suitable-for-kitchen-cabinets-india",
+    title: "Is Veneer Suitable for Kitchen Cabinets in India? Laminate vs Veneer Guide",
+    metaTitle: "Is Veneer Suitable for Kitchen Cabinets in India? Laminate vs Veneer",
+    metaDescription:
+      "Comparing natural veneer vs decorative laminates and acrylic for Indian kitchen cabinets — heat, steam, oil stains, maintenance, and core material advice.",
+    category: "Kitchen Guide",
+    readingTime: "5 min read",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    excerpt:
+      "A practical comparison of natural wood veneer and high-pressure decorative laminates for Indian cooking conditions, steam, and daily maintenance.",
+    coverImage: "/images/cat-laminates.jpg",
+    coverImageAlt: "Decorative woodgrain laminates and kitchen cabinet finishes",
+    keywords: [
+      "Is veneer suitable for kitchen cabinets in India",
+      "Kitchen cabinet materials",
+      "Kitchen cabinets best material",
+      "Laminate vs veneer",
+    ],
+    sections: [
+      {
+        heading: "Direct Answer: Laminate vs Veneer in Indian Kitchens",
+        paragraphs: [
+          "For most Indian kitchens with daily tadka, steam, turmeric, and frequent wet wiping, high-pressure decorative laminates (1mm HPL) or moisture-resistant HDHMR shutters are generally preferred over natural wood veneer.",
+          "Natural veneer offers authentic timber grain and rich visual warmth, so some homeowners use it selectively on dry upper loft shutters or dining-facing tall units—provided it is sealed with high-grade PU polish and kept away from stove steam and sink splashes.",
+        ],
+      },
+      {
+        heading: "Side-by-Side Comparison: Kitchen Cabinet Materials",
+        paragraphs: [
+          "Evaluate surface durability, moisture resistance, and long-term upkeep before choosing your shutter finish:",
+        ],
+        table: {
+          headers: ["Factor", "1mm Decorative Laminate (HPL)", "Natural Wood Veneer (with PU)", "HDHMR + Laminate / Acrylic"],
+          rows: [
+            ["Heat & Steam Tolerance", "High — suited near hob and chimney", "Moderate — prolonged steam can dull or lift polish", "High when properly edge-banded"],
+            ["Oil & Stain Cleanup", "Wipes clean easily with damp cloth", "Needs careful wiping; periodic re-polishing", "Easy wipe-down on non-porous surface"],
+            ["Scratch & Impact Resistance", "Strong everyday scratch resistance", "Softer top wood layer can dent or scratch", "Very good surface durability"],
+            ["Best Kitchen Zone", "Lower & upper shutters, everyday kitchens", "Dry display cabinets, dining-side tall units", "Full modular kitchens & wet-adjacent zones"],
+          ],
+        },
+      },
+      {
+        heading: "Choosing the Right Core Underneath",
+        paragraphs: [
+          "Even the best surface finish fails if the core swells. Pair your laminate or shutter finish with BWP (IS 710) marine plywood for sink and lower cabinets, and BWR plywood or HDHMR for dry upper cabinetry, paired with waterproof wood adhesive and soft-close hydraulic hinges.",
+        ],
+      },
+    ],
+    localTip:
+      "Compare 1mm matte, woodgrain, and high-gloss laminate catalogues alongside BWP marine plywood and HDHMR boards at Murlidhar Ply & Hardware in Kapadvanj.",
+    relatedCategoryHref: "/products/laminates",
+    relatedCategoryLabel: "Explore Kitchen Laminates",
+  },
+  {
+    slug: "bwp-vs-bwr-vs-mr-plywood-guide",
+    title: "BWP vs BWR vs MR Plywood: Complete Grade Comparison Guide",
+    metaTitle: "BWP vs BWR vs MR Plywood: Complete Grade Comparison",
+    metaDescription:
+      "Understand the difference between BWP (IS 710), BWR, and MR (IS 303) plywood grades in India so you choose the right sheet for kitchens, wardrobes, and dry units.",
+    category: "Plywood Guide",
+    readingTime: "5 min read",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    excerpt:
+      "Know exactly where to use BWP marine, BWR, and MR commercial plywood grades across wet kitchens, bedrooms, and living spaces.",
+    coverImage: "/images/cat-plywood.jpg",
+    coverImageAlt: "Stacked plywood sheets showing multi-ply core construction",
+    keywords: [
+      "BWP vs BWR vs MR plywood",
+      "Types of plywood",
+      "Plywood grades in India",
+    ],
+    sections: [
+      {
+        heading: "Understanding Indian Plywood Grades",
+        paragraphs: [
+          "Indian plywood grades differ primarily by the adhesive resin used to bond the core veneers and their resistance to moisture and boiling water.",
+        ],
+        table: {
+          headers: ["Grade", "Standard / Resin", "Moisture Resistance", "Recommended Rooms & Uses"],
+          rows: [
+            ["BWP (Marine)", "IS 710 / Phenol Formaldehyde", "Highest (Boiling Water Proof)", "Kitchen sink cabinets, bathroom vanities, utility areas"],
+            ["BWR", "IS 303 / Fortified Resin", "High (Boiling Water Resistant)", "Wardrobes, beds, study tables, upper kitchen cabinets"],
+            ["MR (Commercial)", "IS 303 / Urea Formaldehyde", "Moderate (Interior Humidity)", "Dry living room consoles, partitions, wall panelling"],
+          ],
+        },
+      },
+      {
+        heading: "Thickness Guide by Application",
+        paragraphs: [
+          "Pairing the right grade with the right sheet thickness ensures rigid joinery and strong screw holding:",
+        ],
+        bullets: [
+          "18mm / 19mm: Structural cabinet boxes, wardrobe sides, shelves, and bed platforms.",
+          "12mm: Drawer boxes, smaller cabinet dividers, and loft partitions.",
+          "6mm / 9mm: Wardrobe back panels and drawer bottoms.",
+        ],
+      },
+    ],
+    localTip:
+      "Inspect full 8×4 sheets and calibrated core thickness firsthand at Murlidhar Ply & Hardware, Gayatri Society, Kapadvanj before placing your site order.",
+    relatedCategoryHref: "/products/plywood",
+    relatedCategoryLabel: "Explore Plywood Grades",
+  },
+  {
+    slug: "how-to-choose-hardware-plywood-shop-kapadvanj",
+    title: "Looking for a Reliable Hardware and Plywood Shop in Kapadvanj?",
+    metaTitle: "How to Choose a Hardware & Plywood Shop in Kapadvanj",
+    metaDescription:
+      "A practical checklist for Kapadvanj, Kathlal, Mahudha, Thasra, Nadiad, and Dakor homeowners and carpenters choosing a plywood and furniture hardware showroom.",
+    category: "Local Showroom Guide",
+    readingTime: "4 min read",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    excerpt:
+      "What homeowners, carpenters, and contractors in Kapadvanj and Kheda district should check when sourcing plywood, laminates, and furniture fittings.",
+    coverImage: "/images/about-us.jpg",
+    coverImageAlt: "Murlidhar Ply & Hardware showroom in Gayatri Society, Kapadvanj",
+    keywords: [
+      "Hardware shop in Kapadvanj",
+      "Plywood shop in Kapadvanj",
+      "Plywood and hardware Kapadwanj",
+    ],
+    sections: [
+      {
+        heading: "What Makes a Plywood & Hardware Showroom Dependable",
+        paragraphs: [
+          "When building a kitchen, wardrobe, or complete home interior, choosing your material supplier matters as much as choosing your carpenter. A reliable showroom helps you verify grades, match finishes, and avoid mid-project delays.",
+        ],
+        bullets: [
+          "Grade transparency: Clear distinction between BWP marine, BWR, MR commercial plywood, MDF, and HDHMR boards.",
+          "In-person inspection: Ability to check sheet edges for core gaps, flatness, and uniform thickness.",
+          "Complete range under one roof: Boards, decorative laminates, soft-close hinges, drawer channels, locks, handles, screws, and wood adhesives together.",
+          "Shade and batch consistency: Matching laminate sheets and edge bands coordinated for full rooms.",
+          "Clear quotation & carpenter support: Fast verification of sheet counts and hardware lists on WhatsApp or in store.",
+        ],
+      },
+      {
+        heading: "Visiting Murlidhar Ply & Hardware in Kapadvanj",
+        paragraphs: [
+          "Located at 23GJ+4MP, Gayatri Society, Kapadvanj, Gujarat 387620, Murlidhar Ply & Hardware serves homeowners, carpenters, builders, and interior designers across Kapadvanj (also searched as Kapadwanj), Kathlal, Mahudha, Thasra, Nadiad, and Dakor.",
+          "Customers can visit the showroom to compare laminate catalogues, inspect plywood cores, and test soft-close hinges and architectural handles before ordering, or send a carpenter's bill of materials on WhatsApp (+91 6352 024 517) for current stock and rates.",
+        ],
+      },
+    ],
+    localTip:
+      "Visit us at Gayatri Society, Kapadvanj or message +91 6352 024 517 on WhatsApp with your carpenter's material list.",
+    relatedCategoryHref: "/contact",
+    relatedCategoryLabel: "Visit or Contact Showroom",
+  },
+  {
+    slug: "essential-carpentry-tools-and-site-hardware",
+    title: "Essential Carpentry Tools & Site Hardware for Clean Joinery",
+    metaTitle: "Essential Carpentry Tools & Site Hardware Selection Guide",
+    metaDescription:
+      "A practical guide to carpentry hand tools, measuring gear, wood & gypsum screws, wall anchors, and adhesives needed for crisp furniture installation.",
+    category: "Tools & Hardware",
+    readingTime: "4 min read",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    excerpt:
+      "Key measuring, clamping, cutting, fastening, and adhesive essentials that keep wardrobe and kitchen installations accurate on site.",
+    coverImage: "/images/cat-adhesives-tools.jpg",
+    coverImageAlt: "Carpentry tools, screws, fasteners, and wood adhesives",
+    keywords: [
+      "Carpentry tools",
+      "Carpenter hardware shop in Kapadvanj",
+      "Screws and fasteners",
+    ],
+    sections: [
+      {
+        heading: "Core Site Tools & Fastening Essentials",
+        paragraphs: [
+          "Even premium calibrated plywood and laminates rely on accurate layout tools, sharp blades, proper clamping, and the right screw gauge for tight, rattle-free furniture.",
+        ],
+        bullets: [
+          "Measurement & alignment: Steel measuring tapes, try-squares, spirit levels, and marking gauges for plumb carcass installation.",
+          "Cutting & finishing: Fine-tooth saw blades, router bits, sanding blocks, and laminate trimmers for clean chip-free edges.",
+          "Fasteners matched to substrate: Coarse-thread wood screws for plywood, fine-thread drywall/gypsum screws for framing, and nylon wall anchors for masonry mounting.",
+          "Bonding & clamping: Waterproof PVA wood glue or heat-resistant contact adhesive paired with bar clamps for uniform laminate pressing.",
+        ],
+      },
+    ],
+    localTip:
+      "Carpenters and contractors in Kapadvanj can pick up refills of screws, anchors, adhesives, and site tools quickly via WhatsApp pre-order at Murlidhar Ply & Hardware.",
+    relatedCategoryHref: "/products/tools",
+    relatedCategoryLabel: "Browse Tools & Hardware",
   },
 ];

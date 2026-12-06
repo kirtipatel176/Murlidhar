@@ -3,9 +3,9 @@ export const BUSINESS_INFO = {
   shortName: "Murlidhar",
   location: "Kapadvanj, Gujarat, India",
   address: "23GJ+4MP, Gayatri Society, Kapadvanj, Gujarat 387620",
-  phoneDisplay: "+91 94299 59415",
-  phoneHref: "tel:+919429959415",
-  whatsappNumber: "919429959415",
+  phoneDisplay: "+91 6352 024 517",
+  phoneHref: "tel:+916352024517",
+  whatsappNumber: "916352024517",
   mapsQueryUrl: "https://maps.app.goo.gl/NNe1rh1PtV9L8SKC9",
   mapsEmbedUrl:
     "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s23.0253414,73.0816991!6i17",

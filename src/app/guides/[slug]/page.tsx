@@ -76,7 +76,9 @@ export default async function GuideDetailPage({
             </span>
             <span>{article.readingTime}</span>
             <span>·</span>
-            <span>Kapadvanj, Gujarat</span>
+            <span>By Murlidhar Ply &amp; Hardware Desk</span>
+            <span>·</span>
+            <span>Updated {article.updatedAt}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-[46px] lg:leading-[52px] font-[450] text-[#121317] tracking-[-0.6px]">
             {article.title}
@@ -123,6 +125,42 @@ export default async function GuideDetailPage({
                     </li>
                   ))}
                 </ul>
+              )}
+              {section.table && (
+                <div className="overflow-x-auto rounded-lg border border-[#e5e7eb] mt-3">
+                  <table className="w-full text-left border-collapse text-sm">
+                    <thead className="bg-[#f7f7f7] border-b border-[#e5e7eb]">
+                      <tr>
+                        {section.table.headers.map((header) => (
+                          <th
+                            key={header}
+                            className="px-4 py-3 font-[500] text-[#121317] whitespace-nowrap"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#e5e7eb] bg-[#ffffff]">
+                      {section.table.rows.map((row, rowIdx) => (
+                        <tr key={rowIdx}>
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={cellIdx}
+                              className={
+                                cellIdx === 0
+                                  ? "px-4 py-3 font-[500] text-[#121317] align-top"
+                                  : "px-4 py-3 text-[#121317]/75 align-top leading-relaxed"
+                              }
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </section>
           ))}

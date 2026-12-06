@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CategorySeoContent } from "@/types/seo";
 import { PRODUCTS } from "@/data/products";
+import { GUIDE_ARTICLES } from "@/data/articles";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -21,6 +22,9 @@ export function CategoryPageContent({ category }: CategoryPageContentProps) {
   const categoryProducts = PRODUCTS.filter((product) =>
     category.matchedCategorySlugs.includes(product.category)
   );
+  const categoryGuides = GUIDE_ARTICLES.filter(
+    (guide) => guide.relatedCategoryHref === `/products/${category.slug}`
+  ).slice(0, 3);
 
   const path = `/products/${category.slug}`;
 
@@ -31,7 +35,11 @@ export function CategoryPageContent({ category }: CategoryPageContentProps) {
           buildCollectionPageJsonLd(
             category.h1,
             category.metaDescription,
-            path
+            path,
+            categoryProducts.map((p) => ({
+              name: p.name,
+              path: `/products/${p.slug}`,
+            }))
           ),
           buildFaqJsonLd(category.faqs),
         ]}
@@ -212,22 +220,48 @@ export function CategoryPageContent({ category }: CategoryPageContentProps) {
           </div>
         </section>
 
-        {/* Related Categories */}
-        <section className="pt-10 border-t border-[#e5e7eb]">
-          <h2 className="text-xl font-[450] text-[#121317] mb-4">
-            Explore Related Material Categories
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            {category.relatedCategories.map((rel) => (
-              <Link
-                key={rel.href}
-                href={rel.href}
-                className="inline-flex items-center gap-2 bg-[#f7f7f7] hover:bg-[#e5e7eb]/70 border border-[#e5e7eb] rounded-full px-5 py-2.5 text-sm font-medium text-[#121317] transition-colors"
-              >
-                <span>{rel.label}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            ))}
+        {/* Related Categories & Buying Guides */}
+        <section className="pt-10 border-t border-[#e5e7eb] space-y-8">
+          {categoryGuides.length > 0 && (
+            <div className="space-y-4">
+              <h2 className="text-xl font-[450] text-[#121317]">
+                {category.name} Buying Guides
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {categoryGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/guides/${guide.slug}`}
+                    className="rounded-lg border border-[#e5e7eb] bg-[#ffffff] hover:border-[#b7bfd9] p-5 space-y-1.5 transition-colors"
+                  >
+                    <span className="text-xs font-mono text-[#121317]/55">
+                      {guide.readingTime}
+                    </span>
+                    <h3 className="text-base font-[500] text-[#121317] leading-snug">
+                      {guide.title}
+                    </h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <h2 className="text-xl font-[450] text-[#121317] mb-4">
+              Explore Related Material Categories
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              {category.relatedCategories.map((rel) => (
+                <Link
+                  key={rel.href}
+                  href={rel.href}
+                  className="inline-flex items-center gap-2 bg-[#f7f7f7] hover:bg-[#e5e7eb]/70 border border-[#e5e7eb] rounded-full px-5 py-2.5 text-sm font-medium text-[#121317] transition-colors"
+                >
+                  <span>{rel.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </div>

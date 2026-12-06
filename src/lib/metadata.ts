@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageMetadataInput } from "@/types/seo";
 import {
   DEFAULT_OG_IMAGE,
-  KEYWORD_GROUPS,
   SEO_BUSINESS,
   getAbsoluteAssetUrl,
   getCanonicalUrl,
@@ -13,7 +12,6 @@ export function createPageMetadata({
   absoluteTitle,
   description,
   path,
-  keywords = [],
   image = DEFAULT_OG_IMAGE,
   imageAlt = `${SEO_BUSINESS.name} — Plywood, Laminates & Hardware in Kapadvanj`,
   type = "website",
@@ -23,21 +21,9 @@ export function createPageMetadata({
   const ogImageUrl = getAbsoluteAssetUrl(image);
   const resolvedTitle = absoluteTitle ?? `${title} | ${SEO_BUSINESS.name}`;
 
-  const mergedKeywords = Array.from(
-    new Set([
-      ...keywords,
-      ...KEYWORD_GROUPS.primaryLocal.slice(0, 3),
-      SEO_BUSINESS.name,
-      "Kapadvanj",
-      "Kapadwanj",
-      "Gujarat",
-    ])
-  );
-
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
-    keywords: mergedKeywords,
     alternates: {
       canonical,
     },

@@ -57,7 +57,7 @@ export const CATEGORY_SEO_DATA: Record<
       {
         question: "How can I check plywood prices in Kapadvanj?",
         answer:
-          "Send your required sheet count, thickness, and grade on WhatsApp (+91 94299 59415) or visit our showroom in Gayatri Society, Kapadvanj for an accurate quotation.",
+          "Send your required sheet count, thickness, and grade on WhatsApp (+91 6352 024 517) or visit our showroom in Gayatri Society, Kapadvanj for an accurate quotation.",
       },
     ],
     relatedCategories: [
@@ -183,7 +183,7 @@ export const CATEGORY_SEO_DATA: Record<
       {
         question: "Do you supply hardware in bulk for contractors and carpenters?",
         answer:
-          "Yes. Carpenters and site contractors can share their hardware bill of materials on WhatsApp (+91 94299 59415) for consolidated packing and quick pickup or local delivery coordination.",
+          "Yes. Carpenters and site contractors can share their hardware bill of materials on WhatsApp (+91 6352 024 517) for consolidated packing and quick pickup or local delivery coordination.",
       },
       {
         question: "What finishes are available for door hardware?",

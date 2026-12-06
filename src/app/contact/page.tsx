@@ -3,13 +3,15 @@ import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react"
 import { ContactForm } from "@/components/common/ContactForm";
 import { RevealText } from "@/components/animations/RevealText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { createPageMetadata } from "@/lib/metadata";
+import { buildContactPageJsonLd } from "@/lib/structured-data";
 import { BUSINESS_INFO, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
 export const metadata = createPageMetadata({
   title: "Contact Murlidhar Ply & Hardware | Gayatri Society, Kapadvanj",
   description:
-    "Contact Murlidhar Ply & Hardware at 23GJ+4MP, Gayatri Society, Kapadvanj, Gujarat 387620. Call +91 94299 59415 or send a direct WhatsApp material enquiry.",
+    `Contact Murlidhar Ply & Hardware at 23GJ+4MP, Gayatri Society, Kapadvanj, Gujarat 387620. Call ${BUSINESS_INFO.phoneDisplay} or send a direct WhatsApp material enquiry.`,
   path: "/contact",
   keywords: [
     "Murlidhar Ply & Hardware contact",
@@ -21,6 +23,7 @@ export const metadata = createPageMetadata({
 export default function ContactPage() {
   return (
     <div className="pt-20 pb-16 sm:pt-24 lg:pt-32 lg:pb-24 bg-[#ffffff]">
+      <JsonLd data={buildContactPageJsonLd()} />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <Breadcrumbs
           items={[
@@ -103,7 +106,7 @@ export default function ContactPage() {
                     Monday – Saturday · Morning to Evening
                   </p>
                   <p className="text-xs text-[#121317]/60 mt-0.5">
-                    Call ahead on +91 94299 59415 for Sunday or bulk site visits.
+                    Call ahead on {BUSINESS_INFO.phoneDisplay} for Sunday or bulk site visits.
                   </p>
                 </div>
               </div>

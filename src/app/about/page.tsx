@@ -4,7 +4,9 @@ import Link from "next/link";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { RevealText } from "@/components/animations/RevealText";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { createPageMetadata } from "@/lib/metadata";
+import { buildAboutPageJsonLd } from "@/lib/structured-data";
 import { BUSINESS_INFO, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
 export const metadata = createPageMetadata({
@@ -19,6 +21,7 @@ export const metadata = createPageMetadata({
 export default function AboutPage() {
   return (
     <div className="pt-20 pb-16 sm:pt-24 lg:pt-32 lg:pb-24 bg-[#ffffff]">
+      <JsonLd data={buildAboutPageJsonLd()} />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 space-y-16">
         <Breadcrumbs
           items={[

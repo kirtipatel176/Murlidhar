@@ -66,6 +66,10 @@ export interface GuideArticle {
     heading: string;
     paragraphs: string[];
     bullets?: string[];
+    table?: {
+      headers: string[];
+      rows: string[][];
+    };
   }[];
   localTip: string;
   relatedCategoryHref: string;

@@ -8,7 +8,8 @@ import { InitialLoader } from "@/components/animations/InitialLoader";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
-import { DEFAULT_OG_IMAGE, KEYWORD_GROUPS, SITE_URL } from "@/lib/seo";
+import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -31,11 +32,13 @@ const orbitron = Orbitron({
   display: "swap",
 });
 
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
+    default: "Murlidhar Ply & Hardware | Plywood & Hardware in Kapadwanj",
     template: "%s | Murlidhar Ply & Hardware",
   },
   icons: {
@@ -48,20 +51,24 @@ export const metadata: Metadata = {
     apple: "/apple-icon.jpg",
   },
   description:
-    "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
-  keywords: [
-    ...KEYWORD_GROUPS.primaryLocal,
-    ...KEYWORD_GROUPS.product.slice(0, 6),
-    ...KEYWORD_GROUPS.regional.slice(0, 4),
-  ],
+    "Explore plywood, laminates, furniture fittings and kitchen hardware at Murlidhar Ply & Hardware in Kapadwanj, Gujarat. View products and visit our showroom.",
+  ...(gscVerification || bingVerification
+    ? {
+        verification: {
+          ...(gscVerification ? { google: gscVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title:
-      "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
+    title: "Murlidhar Ply & Hardware | Plywood & Hardware in Kapadwanj",
     description:
-      "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
+      "Explore plywood, laminates, furniture fittings and kitchen hardware at Murlidhar Ply & Hardware in Kapadwanj, Gujarat. View products and visit our showroom.",
     url: SITE_URL,
     type: "website",
     locale: "en_IN",
@@ -77,10 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
+    title: "Murlidhar Ply & Hardware | Plywood & Hardware in Kapadwanj",
     description:
-      "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
+      "Explore plywood, laminates, furniture fittings and kitchen hardware at Murlidhar Ply & Hardware in Kapadwanj, Gujarat. View products and visit our showroom.",
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -110,6 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </PageTransition>
           <Footer />
         </SmoothScrollProvider>
+        <AnalyticsScripts />
       </body>
     </html>
   );

@@ -7,7 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { BUSINESS_INFO, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 
 const RATE_LIMIT_STORAGE_KEY = "murlidhar_enquiry_timestamps";
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
@@ -55,7 +56,7 @@ function checkEnquiryRateLimit():
     return {
       allowed: false,
       message:
-        "You have reached the maximum of 3 enquiries in 5 minutes. Please call +91 94299 59415 directly or try again shortly.",
+        `You have reached the maximum of 3 enquiries in 5 minutes. Please call ${BUSINESS_INFO.phoneDisplay} directly or try again shortly.`,
     };
   }
 
@@ -159,6 +160,7 @@ export function ContactForm() {
     ].join("\n");
 
     const url = buildWhatsAppUrl(formattedMessage);
+    trackEvent("generate_lead", { category: cleanInterest });
     setSubmittedUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
   };

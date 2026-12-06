@@ -6,23 +6,18 @@ import { TrustedBrandsSection } from "@/components/sections/TrustedBrandsSection
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { ApplicationsSection } from "@/components/sections/ApplicationsSection";
 import { ShowroomSection } from "@/components/sections/ShowroomSection";
+import { LocalDiscoverySection } from "@/components/sections/LocalDiscoverySection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { WhatsappCtaSection } from "@/components/sections/WhatsappCtaSection";
 import { createPageMetadata } from "@/lib/metadata";
-import { KEYWORD_GROUPS } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Home",
   absoluteTitle:
-    "Murlidhar Ply & Hardware | Plywood, Laminates & Hardware in Kapadvanj",
+    "Murlidhar Ply & Hardware | Plywood & Hardware in Kapadwanj",
   description:
-    "Discover quality plywood, laminates, hardware products and building materials at Murlidhar Ply & Hardware, Kapadvanj, Gujarat. Explore our product range and contact us for enquiries.",
+    "Explore plywood, laminates, furniture fittings and kitchen hardware at Murlidhar Ply & Hardware in Kapadwanj, Gujarat. View products and visit our showroom.",
   path: "/",
-  keywords: [
-    ...KEYWORD_GROUPS.primaryLocal,
-    ...KEYWORD_GROUPS.transactional,
-    ...KEYWORD_GROUPS.regional,
-  ],
 });
 
 export default function HomePage() {
@@ -35,6 +30,7 @@ export default function HomePage() {
       <WhyChooseSection />
       <ApplicationsSection />
       <ShowroomSection />
+      <LocalDiscoverySection />
       <FaqSection />
       <WhatsappCtaSection />
     </>

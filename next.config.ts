@@ -1,14 +1,33 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+const hasGa = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
+const hasClarity = Boolean(process.env.NEXT_PUBLIC_CLARITY_ID);
+
+const scriptSources = [
+  "'self'",
+  "'unsafe-inline'",
+  "'unsafe-eval'",
+  ...(hasGa ? ["https://www.googletagmanager.com"] : []),
+  ...(hasClarity ? ["https://www.clarity.ms"] : []),
+].join(" ");
+
+const connectSources = [
+  "'self'",
+  "https://wa.me",
+  "https://api.whatsapp.com",
+  ...(hasGa ? ["https://www.google-analytics.com", "https://analytics.google.com"] : []),
+  ...(hasClarity ? ["https://www.clarity.ms"] : []),
+  ...(isDev ? ["ws:", "wss:"] : []),
+].join(" ");
 
 const ContentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  `script-src ${scriptSources}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
-  `connect-src 'self' https://wa.me https://api.whatsapp.com${isDev ? " ws: wss:" : ""}`,
+  `connect-src ${connectSources}`,
   "frame-src 'self' https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
