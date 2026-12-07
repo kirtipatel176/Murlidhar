@@ -12,6 +12,18 @@ import { RevealText } from "@/components/animations/RevealText";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CATEGORY_ROUTE_MAP: Record<string, string> = {
+  plywood: "/products/plywood",
+  laminates: "/products/laminates",
+  hdhmr: "/products/plywood",
+  hardware: "/products/hardware",
+  hinges: "/products/furniture-fittings",
+  screws: "/products/hardware",
+  adhesives: "/products/adhesives",
+  tools: "/products/tools",
+  plumbing: "/products/tools",
+};
+
 export function HorizontalCategoryShowcase() {
   const containerRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -79,7 +91,7 @@ export function HorizontalCategoryShowcase() {
         {SHOWCASE_CATEGORIES.map((item) => (
           <Link
             key={item.index}
-            href={`/products?category=${item.slug}`}
+            href={CATEGORY_ROUTE_MAP[item.slug] ?? `/products?category=${item.slug}`}
             className="group relative snap-start shrink-0 w-[78vw] sm:w-[320px] lg:w-[345px] aspect-[4/5] rounded-3xl overflow-hidden bg-[#121317] shadow-[0_12px_32px_-12px_rgba(18,19,23,0.16)]"
           >
             <Image

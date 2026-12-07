@@ -16,7 +16,7 @@ const APPLICATIONS = [
     description:
       "Moisture-resilient carcasses with calibrated shutters and silent hydraulic hardware.",
     image: "/images/cat-mdf-hdhmr.jpg",
-    href: "/products?category=hdhmr",
+    href: "/products/plywood",
   },
   {
     id: "wardrobes",
@@ -25,7 +25,7 @@ const APPLICATIONS = [
     description:
       "Warp-resistant panels finished in warm laminates with tactile architectural pulls.",
     image: "/images/cat-laminates.jpg",
-    href: "/products?category=laminates",
+    href: "/products/laminates",
   },
   {
     id: "living",
@@ -34,7 +34,7 @@ const APPLICATIONS = [
     description:
       "Statement TV consoles, fluted wall features, and custom timber joinery.",
     image: "/images/hero-interior.jpg",
-    href: "/products?category=plywood",
+    href: "/products/plywood",
   },
   {
     id: "commercial",
@@ -43,7 +43,7 @@ const APPLICATIONS = [
     description:
       "Architectural door levers, mortise locks, channels, and bulk site fasteners.",
     image: "/images/cat-hardware.jpg",
-    href: "/products?category=hardware",
+    href: "/products/hardware",
   },
 ];
 
